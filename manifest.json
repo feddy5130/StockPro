@@ -1,0 +1,9 @@
+{
+  "name": "StockPro Enterprise",
+  "short_name": "StockPro",
+  "description": "Inventory and stock management dashboard",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#15324a"
+}

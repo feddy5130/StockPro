@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <meta name="description" content="StockPro Enterprise secure login portal">
+        <title>StockPro|Login</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <main class="login-container">
+            <section class="login-brand">
+                <h1>StockPro</h1>
+                <p>ENTERPRISE INVENTORY MANAGEMENT</p>
+                <h2>Manage Your Business Smarter</h2>
+                <p>
+                    Monitor inventory,manage supplier,
+                    process orders and analyze business
+                    perfomance from one centralized platform
+                </p>
+            </section>
+            <section class="login-form-section">
+                <div class="login-card">
+                    <div class="login-heading">
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to access your dashboard</p>
+                    </div>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required>
+                        </div>
+                        <div class="login-options">
+                            <label>
+                                <input type="checkbox" id="remember-me">
+                                Remember me
+                            </label>
+                            <a href="#" id="forgot-password">Forgot password</a>
+                        </div>
+                        <button type="submit" id="login-btn">Sign in</button>
+                        <p id="login-message"></p>
+                    </form>
+                    <div class="login-footer">
+                        <p>
+                            StockPro Enterprise
+                            <span>@ 2026</span>
+                        </p>
+                        <small>Secure Business Management Platform</small>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <script src="js/script.js"></script>
+    </body>
+</html>

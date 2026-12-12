@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StockPro Enterprise inventory management dashboard">
+    <meta property="og:title" content="StockPro Enterprise">
+    <meta property="og:description" content="Inventory and stock management dashboard">
+    <meta name="theme-color" content="#15324a">
+    <link rel="manifest" href="manifest.json">
+    <title>StockPro Enterprise | Inventory</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+    <header id="topbar">
+        <div class="brand"><h1>StockPro</h1><span>ENTERPRISE</span></div>
+        <div class="header-actions">
+            <span id="current-date"></span>
+            <button id="share-btn" type="button" class="header-icon-btn" aria-label="Share website">Share</button>
+            <button id="notification-btn" type="button" aria-label="Notifications">Notifications</button>
+            <div class="user-profile"><span>Administrator</span><span class="user-avatar">A</span></div>
+        </div>
+    </header>
+
+    <aside id="sidebar">
+        <div class="sidebar-heading">MAIN MENU</div>
+        <nav>
+            <a href="#" data-page="dashboard">Dashboard</a>
+            <a href="#" data-page="products">Products</a>
+            <a href="#" class="active" data-page="inventory">Inventory</a>
+            <a href="#" data-page="suppliers">Suppliers</a>
+            <a href="#" data-page="sales">Sales &amp; Orders</a>
+            <a href="#" data-page="analytics">Analytics</a>
+            <a href="#" data-page="settings">Settings</a>
+        </nav>
+        <div class="sidebar-footer"><p>StockPro Enterprise</p><small>Version 1.0.0</small></div>
+    </aside>
+
+    <main id="main-content">
+        <section id="inventory-page">
+            <div class="page-heading">
+                <div>
+                    <h2>Inventory Management</h2>
+                    <p>Monitor stock levels, movements and warehouse operations</p>
+                </div>
+                <button type="button" id="stock-adjustment-btn" class="primary-btn">+ Stock Adjustment</button>
+            </div>
+
+            <section class="statistics-grid" aria-label="Inventory summary">
+                <article class="stat-card">
+                    <h3>Total Stock Units</h3>
+                    <p id="inventory-total-units">0</p>
+                </article>
+                <article class="stat-card">
+                    <h3>Total Stock Value</h3>
+                    <p id="inventory-total-value">KES 0</p>
+                </article>
+                <article class="stat-card warning">
+                    <h3>Low Stock Items</h3>
+                    <p id="inventory-low-stock">0</p>
+                </article>
+                <article class="stat-card danger">
+                    <h3>Out of Stock</h3>
+                    <p id="inventory-out-stock">0</p>
+                </article>
+            </section>
+
+            <section class="content-panel" aria-labelledby="inventory-table-title">
+                <div class="panel-heading">
+                    <h3 id="inventory-table-title">Inventory Items</h3>
+                    <button type="button" class="secondary-btn" id="export-inventory-btn">Export CSV</button>
+                </div>
+                <div class="inventory-filters">
+                    <input type="search" id="inventory-search" placeholder="Search by product name or SKU..." aria-label="Search inventory">
+                    <select id="inventory-category-filter" aria-label="Filter category">
+                        <option value="">All Categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Food">Food</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Stationery">Stationery</option>
+                    </select>
+                    <select id="inventory-stock-filter" aria-label="Filter stock status">
+                        <option value="">All Stock Status</option>
+                        <option value="good">In Stock</option>
+                        <option value="low">Low Stock</option>
+                        <option value="out">Out of Stock</option>
+                    </select>
+                    <select id="inventory-location-filter" aria-label="Filter location">
+                        <option value="">All Locations</option>
+                        <option value="Main Warehouse">Main Warehouse</option>
+                        <option value="Store A">Store A</option>
+                        <option value="Store B">Store B</option>
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table id="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>SKU</th>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>On Hand</th>
+                                <th>Reorder Level</th>
+                                <th>Unit Cost</th>
+                                <th>Stock Value</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="content-panel" aria-labelledby="movement-title">
+                <div class="panel-heading">
+                    <h3 id="movement-title">Stock Movement History</h3>
+                    <select id="movement-filter" aria-label="Filter movement history">
+                        <option value="">All Movements</option>
+                        <option value="Stock In">Stock In</option>
+                        <option value="Stock Out">Stock Out</option>
+                        <option value="Adjustment">Adjustment</option>
+                    </select>
+                </div>
+                <div class="movement-list" id="stock-movement-list"></div>
+            </section>
+        </section>
+        <section id="placeholder-page" class="application-page" hidden>
+            <div class="page-heading">
+                <div>
+                    <h2 id="placeholder-title">Dashboard</h2>
+                    <p id="placeholder-description">View and manage your business operations.</p>
+                </div>
+            </div>
+            <section class="content-panel placeholder-panel">
+                <div class="placeholder-icon" aria-hidden="true">&#9638;</div>
+                <h3 id="placeholder-panel-title">Dashboard</h3>
+                <p>This section is ready for your dashboard content and management tools.</p>
+            </section>
+        </section>
+    </main>
+</div>
+
+<div id="stock-adjustment-modal" class="modal" hidden>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="adjustment-title">
+        <div class="modal-header">
+            <h3 id="adjustment-title">Stock Adjustment</h3>
+            <button type="button" class="close-btn" id="close-stock-modal" aria-label="Close">&times;</button>
+        </div>
+        <form id="stock-adjustment-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="adjust-product">Product</label>
+                    <select id="adjust-product" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="adjust-type">Adjustment Type</label>
+                    <select id="adjust-type" required>
+                        <option value="Stock In">Stock In</option>
+                        <option value="Stock Out">Stock Out</option>
+                        <option value="Adjustment">Set Quantity</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="adjust-quantity">Quantity</label>
+                    <input type="number" id="adjust-quantity" min="0" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="adjust-location">Location</label>
+                    <select id="adjust-location" required>
+                        <option value="Main Warehouse">Main Warehouse</option>
+                        <option value="Store A">Store A</option>
+                        <option value="Store B">Store B</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="adjust-reference">Reference</label>
+                    <input type="text" id="adjust-reference" placeholder="e.g. PO-2026-101">
+                </div>
+                <div class="form-group">
+                    <label for="adjust-reason">Reason</label>
+                    <select id="adjust-reason" required>
+                        <option value="">Select reason</option>
+                        <option>Purchase received</option>
+                        <option>Customer sale</option>
+                        <option>Damaged goods</option>
+                        <option>Stock count correction</option>
+                        <option>Transfer</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group full">
+                    <label for="adjust-notes">Notes</label>
+                    <textarea id="adjust-notes" placeholder="Optional adjustment notes"></textarea>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="secondary-btn" id="cancel-stock-adjustment">Cancel</button>
+                <button type="submit" class="primary-btn">Save Adjustment</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
